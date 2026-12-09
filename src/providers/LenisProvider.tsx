@@ -14,9 +14,11 @@ export function LenisProvider({ children }: { children: ReactNode }) {
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: isMobile ? 1.2 : 2,
       wheelMultiplier: isMobile ? 1.2 : 1,
-      // Trackpads and touchscreens (common on laptops) must scroll natively
-      // and let Lenis sync to them; intercepting them made scrolling feel sticky.
-      syncTouch: true,
+      // Touchscreens must scroll natively: syncTouch intercepts every touch
+      // gesture and replays it through Lenis's own inertia, which feels sticky
+      // and drops frames on mid-range phones. Lenis still syncs its internal
+      // position to the native scroll. Desktop wheel smoothing is unaffected.
+      syncTouch: false,
       infinite: false,
       wrapper: window,
       content: document.documentElement,

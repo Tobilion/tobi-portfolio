@@ -45,6 +45,29 @@ function SplineWithFallback({ scene, className, offlineFallback }: SplineScenePr
   )
 }
 
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+/**
+ * The Spline runtime is several megabytes and a live WebGL canvas is the most
+ * expensive thing on the page. Phones report slow scrolling and occasional
+ * out-of-memory reloads, so the scene is reserved for desktop viewports; every
+ * other case gets the static hero image, which is what the page shows while
+ * the scene loads anyway. Reduced-motion users and metered/slow connections
+ * also keep the image.
+ */
+function shouldMountSpline(): boolean {
+  if (!window.matchMedia("(min-width: 1024px)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+
+  const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+  if (connection?.saveData) return false;
+
+  return connection?.effectiveType !== "slow-2g" && connection?.effectiveType !== "2g";
+}
+
 export function SplineScene({ scene, className, offlineFallback }: SplineSceneProps): React.JSX.Element {
   // Show the fallback image immediately on first paint.
   // Only attempt to mount the heavy Spline bundle after the browser is idle
@@ -52,6 +75,8 @@ export function SplineScene({ scene, className, offlineFallback }: SplineScenePr
   const [canMount, setCanMount] = useState(false)
 
   useEffect(() => {
+    if (!shouldMountSpline()) return;
+
     let mounted = true;
     if ('requestIdleCallback' in window) {
       const id = requestIdleCallback(() => { if (mounted) setCanMount(true); }, { timeout: 3000 });

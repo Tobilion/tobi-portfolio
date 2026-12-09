@@ -6,6 +6,7 @@ import { fadeUp, stagger } from "../../animations/variants";
 import SolarSystem, { TimelineItem } from "../ui/solar-system";
 import { Code, Terminal, Database, Cpu, Binary, Brain } from "lucide-react";
 import { MetalButton } from "../ui/liquid-glass-button";
+import { downloadCv } from "../../lib/downloadCv";
 
 const languageData: TimelineItem[] = [
   {
@@ -157,9 +158,7 @@ export function About(): React.JSX.Element {
               <MagneticButton className="w-fit">
                 <MetalButton
                   variant="success"
-                  onClick={() =>
-                    window.open("/Tobiloba_Jagun_CV.pdf", "_blank")
-                  }
+                  onClick={downloadCv}
                 >
                   <svg
                     className="w-4 h-4 inline-block mr-1.5"

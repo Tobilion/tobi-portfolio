@@ -41,7 +41,10 @@ export function NavBar({ items, className }: NavBarProps) {
   // the observer's intersection state, which left the highlight stuck when
   // scrolling back up.
   useEffect(() => {
-    const onScroll = () => {
+    let frameId = 0;
+
+    const updateActive = () => {
+      frameId = 0;
       const triggerLine = window.innerHeight * 0.35;
       let current: string | undefined = items[0]?.name;
       for (const item of items) {
@@ -52,9 +55,21 @@ export function NavBar({ items, className }: NavBarProps) {
       }
       setActiveTab(current ?? items[0]?.name);
     };
-    onScroll();
+
+    // Reading eight element rects on every scroll event forces a synchronous
+    // layout on the same frame that Lenis updates the scroll position. Coalesce
+    // the work to one measurement per animation frame instead.
+    const onScroll = () => {
+      if (frameId !== 0) return;
+      frameId = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [items]);
 
   const scrollTo = (item: NavItem) => {

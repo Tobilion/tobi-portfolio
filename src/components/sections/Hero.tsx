@@ -7,12 +7,14 @@ import { MagneticButton } from "../ui/MagneticButton";
 import { fadeUp, stagger } from "../../animations/variants";
 import { MetalButton } from "../ui/liquid-glass-button";
 import { useTextScramble } from "../../hooks/useTextScramble";
+import { useLenis } from "../../providers/LenisProvider";
 
 const TITLES = ["innovative", "adaptive", "detail-oriented", "resourceful", "passionate"];
 const ROLES  = ["Front-End Developer", "CS Student @ Covenant", "Simulation Builder", "Python Tinkerer"];
 
 export function Hero(): React.JSX.Element {
   const containerRef = React.useRef<HTMLElement>(null);
+  const lenis = useLenis();
   const [titleNumber, setTitleNumber] = React.useState(0);
   const [roleIndex,   setRoleIndex]   = React.useState(0);
   const firstName    = useTextScramble("Tobiloba", 400);
@@ -41,6 +43,16 @@ export function Hero(): React.JSX.Element {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
+  // Native smooth scrolling is a no-op while Lenis owns the window scroll, so
+  // the hero CTAs did nothing. Use Lenis when it is mounted and fall back to
+  // the native API only when it is not.
+  const scrollToSection = (id: string): void => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (lenis) lenis.scrollTo(target, { offset: -80 });
+    else target.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
@@ -128,7 +140,7 @@ export function Hero(): React.JSX.Element {
             <MagneticButton>
               <MetalButton
                 variant="primary"
-                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => scrollToSection("projects")}
               >
                 View My Work
               </MetalButton>
@@ -137,7 +149,7 @@ export function Hero(): React.JSX.Element {
             <MagneticButton>
               <MetalButton
                 variant="default"
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => scrollToSection("contact")}
               >
                 Get in Touch
               </MetalButton>

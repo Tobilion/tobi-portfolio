@@ -4,6 +4,7 @@ import { LiquidButton } from "../ui/liquid-glass-button";
 import { ThemeToggle } from "../ui/theme-toggle";
 import { NavBar } from "../ui/tubelight-navbar";
 import { useLenis } from "../../providers/LenisProvider";
+import { downloadCv } from "../../lib/downloadCv";
 import { Home, User, Code2, Briefcase, FileText, Mail, X, Radio, Activity } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -23,9 +24,28 @@ export function Navbar(): React.JSX.Element {
   const [pillVisible, setPillVisible] = useState<boolean>(true);
 
   useEffect(() => {
-    const onScroll = (): void => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    let frameId = 0;
+
+    const update = (): void => {
+      frameId = 0;
+      const next = window.scrollY > 40;
+      // Only re-render the fixed header when the state actually changes. The
+      // previous version called setState on every scroll event, re-rendering
+      // the header and its backdrop-filter layer dozens of times per second.
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+
+    const onScroll = (): void => {
+      if (frameId !== 0) return;
+      frameId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
@@ -87,7 +107,7 @@ export function Navbar(): React.JSX.Element {
           <div className="flex items-center gap-4 shrink-0">
             <ThemeToggle />
             <LiquidButton
-              onClick={() => window.open("/Tobiloba_Jagun_CV.pdf", "_blank")}
+              onClick={downloadCv}
               className="text-xs h-8 px-4"
             >
               Resume →

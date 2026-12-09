@@ -76,6 +76,18 @@
   contain-intrinsic-size: auto 600px;
 }
 
+/* Below lg the sections stack and grow far taller than the 600px placeholder
+   (Projects is ~7,900px at 390px wide). Browsers use the placeholder until the
+   section is revealed, so the first scrollIntoView/anchor jump either lands
+   thousands of pixels short or does not move at all, then the real height is
+   swapped in mid-scroll. Correctness wins on phones; desktop keeps the
+   offscreen-rendering optimization. */
+@media (max-width: 1023px) {
+  #about, #skills, #experience, #projects, #contact {
+    content-visibility: visible;
+  }
+}
+
 /* Spinner Loader styling */
 .loader {
   width: 48px;

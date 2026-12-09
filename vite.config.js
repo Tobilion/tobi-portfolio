@@ -15,6 +15,13 @@ export default defineConfig({
     },
   },
   build: {
+    // The HTML entry is generated with a <link rel="modulepreload"> for every
+    // chunk, including the 4.5 MB Spline bundle and every lazy section. That
+    // makes mobile browsers download the entire app (and the 3D runtime) before
+    // the hero paints, even though those chunks are only needed on demand.
+    // Chunks are still fetched when their dynamic import runs; they just are
+    // not requested during the initial load.
+    modulePreload: false,
     rollupOptions: {
       output: {
         // Converted from an object to a function to satisfy Rolldown
@@ -23,9 +30,10 @@ export default defineConfig({
             if (id.includes('three') || id.includes('@react-three')) {
               return 'three';
             }
-            if (id.includes('@splinetool')) {
-              return 'spline';
-            }
+            // @splinetool must not be pinned to a manual chunk: Vite's
+            // preload helper is shared with the entry, and if it lands in the
+            // Spline chunk the entry imports that chunk statically, forcing
+            // every visitor to download the 4.5 MB runtime on first paint.
             if (id.includes('framer-motion')) {
               return 'motion';
             }
