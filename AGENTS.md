@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal portfolio site for Tobiloba Jagun. Deployed on Vercel: https://tobiloba-jagun-portfolio.vercel.app/
+Personal portfolio site for Tobiloba Jagun. Deployed on Vercel: https://tobijagun.vercel.app/
 
 ## Stack
 
@@ -48,7 +48,7 @@ EmailJS credentials in `.env` (see `.env.example`): `VITE_EMAILJS_SERVICE_ID`, `
 
 ## SEO
 
-Canonical domain is `https://tobiloba-jagun-portfolio.vercel.app/` (matches `index.html` canonical/OG tags, `public/robots.txt`, `public/sitemap.xml`, and JSON-LD Person schema in `index.html`). Fixed 2026-07-11: these previously pointed to `tobi-portfolio.vercel.app`, an unrelated third party's old portfolio site — search engines were being told the canonical URL was someone else's site, which suppressed indexing. If the Vercel domain or a custom domain ever changes, update all four of those locations together.
+Canonical domain is `https://tobijagun.vercel.app/` (matches `index.html` canonical/OG tags and JSON-LD, `public/robots.txt`, `public/sitemap.xml`, and `scripts/generate-sitemap.js`). The old `https://tobiloba-jagun-portfolio.vercel.app/` 307-redirects here. The sitemap script keeps the domain hardcoded (with an optional `SITE_URL` override) and must never use `VERCEL_URL` (per-deployment host) or `VERCEL_PROJECT_PRODUCTION_URL` (`tobi-portfolio.vercel.app`, which is an unrelated site). The live files previously pointed at a preview deployment because they used `VERCEL_URL`. If the domain changes again, update every one of those locations together.
 
 ## Gotchas
 

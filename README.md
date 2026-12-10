@@ -1,6 +1,6 @@
 # 🪐 Tobiloba Jagun — Personal Portfolio Website
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tobiloba-jagun-portfolio.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tobijagun.vercel.app/)
 [![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Tailwind%20%7C%20Framer%20Motion-blue?style=for-the-badge)](https://github.com/)
 
 Welcome to the repository for my personal developer portfolio website. This platform serves as my digital showroom, engineered to demonstrate software architecture principles, clean component design, and elegant user experiences.

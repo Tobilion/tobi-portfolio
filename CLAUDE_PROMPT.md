@@ -1,7 +1,7 @@
 # Portfolio Site — Complete Bug Fix & Functionality Prompt for Claude
 
 ## Context
-This is a React 19 + TypeScript + Vite 8 portfolio site for Tobiloba Jagun (Front-End Developer & CS Student). Deployed on Vercel: https://tobiloba-jagun-portfolio.vercel.app/
+This is a React 19 + TypeScript + Vite 8 portfolio site for Tobiloba Jagun (Front-End Developer & CS Student). Deployed on Vercel: https://tobijagun.vercel.app/
 
 **Stack:** React 19, TypeScript (strict, allowJs), Vite 8 (Rolldown), Tailwind CSS v4 (@tailwindcss/vite), Framer Motion 12, Lenis 1 (smooth scroll), Spline (@splinetool/react-spline), EmailJS, Radix Slot + CVA + clsx/tailwind-merge.
 

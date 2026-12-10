@@ -7,7 +7,7 @@ Paste everything below this line into a fresh agent session (or hand it to anoth
 ## Your role
 
 You are auditing this repository (React 19 + TypeScript + Vite 8 portfolio, deployed on Vercel at
-https://tobiloba-jagun-portfolio.vercel.app/) for one cluster of user-reported mobile problems.
+https://tobijagun.vercel.app/) for one cluster of user-reported mobile problems.
 This pass is **diagnosis only**. Do not change source code. Produce an evidence-backed report that
 a follow-up session can implement from.
 
@@ -218,7 +218,7 @@ Audit in this order:
 **3.1 Does the file exist where the browser asks for it?** The file is present locally at
 `public/Tobiloba_Jagun_CV.pdf` (5,494 bytes, starts with `%PDF-1.3`, and it is copied into `dist/`).
 Verify the deployed URL returns `200`, `Content-Type: application/pdf`, and the same byte length:
-`curl -I https://tobiloba-jagun-portfolio.vercel.app/Tobiloba_Jagun_CV.pdf`.
+`curl -I https://tobijagun.vercel.app/Tobiloba_Jagun_CV.pdf`.
 A 404, an HTML response, or a Vercel rewrite to `index.html` would render as a broken viewer and can
 surface as `null`/`about:blank`. Check the deployed commit includes the PDF commit (`29c41d5`).
 Also check `.vercelignore`, `.gitignore`, and any build step that could drop `public/`.
